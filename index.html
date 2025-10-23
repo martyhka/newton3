@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Второй закон Ньютона - Контрольная работа</title>
+    <style>
+      body {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background: linear-gradient(
+          135deg,
+          #a8e6cf 0%,
+          #7fcdcd 30%,
+          #81deea 60%,
+          #b3e5fc 100%
+        );
+        min-height: 100%;
+        color: #0d47a1;
+      }
+
+      html {
+        height: 100%;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        text-align: center;
+        color: #01579b;
+        font-size: 2.8rem;
+        margin-bottom: 40px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        background: linear-gradient(45deg, #0d47a1, #1976d2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .header-info {
+        background: rgba(255, 255, 255, 0.9);
+        border: 2px solid rgba(13, 71, 161, 0.3);
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 40px;
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(13, 71, 161, 0.2);
+      }
+
+      .header-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #01579b;
+      }
+
+      .variant-selector {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+      }
+
+      .variant-button {
+        background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+        color: white;
+        border: none;
+        padding: 20px 40px;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 1.3rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(79, 195, 247, 0.3);
+        min-width: 200px;
+      }
+
+      .variant-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(79, 195, 247, 0.4);
+      }
+
+      .variant-button.active {
+        background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+        box-shadow: 0 8px 20px rgba(25, 118, 210, 0.4);
+      }
+
+      .variant-content {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+
+      .variant-content.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .test-section {
+        background: rgba(255, 255, 255, 0.9);
+        border: 2px solid rgba(13, 71, 161, 0.3);
+        border-radius: 20px;
+        padding: 35px;
+        margin-bottom: 40px;
+        box-shadow: 0 8px 25px rgba(13, 71, 161, 0.2);
+      }
+
+      .test-title {
+        font-size: 2rem;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 35px;
+        color: #01579b;
+        border-bottom: 3px solid rgba(13, 71, 161, 0.3);
+        padding-bottom: 15px;
+      }
+
+      .question {
+        background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+        border-left: 6px solid #29b6f6;
+        padding: 25px;
+        margin-bottom: 25px;
+        border-radius: 0 15px 15px 0;
+        box-shadow: 0 5px 15px rgba(13, 71, 161, 0.15);
+        transition: transform 0.2s ease;
+      }
+
+      .question:hover {
+        transform: translateX(5px);
+      }
+
+      .question-number {
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #0d47a1;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .question-icon {
+        font-size: 1.5rem;
+      }
+
+      .question-text {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+        font-weight: 500;
+        line-height: 1.6;
+        color: #01579b;
+      }
+
+      .answer-section {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .answer-input {
+        padding: 15px 20px;
+        border: 3px solid rgba(41, 182, 246, 0.4);
+        border-radius: 12px;
+        font-size: 1.1rem;
+        background: rgba(255, 255, 255, 0.9);
+        color: #0d47a1;
+        transition: all 0.3s ease;
+        min-width: 150px;
+      }
+
+      .answer-input:focus {
+        outline: none;
+        border-color: #29b6f6;
+        box-shadow: 0 0 0 4px rgba(41, 182, 246, 0.2);
+        background: white;
+      }
+
+      .answer-input::placeholder {
+        color: rgba(13, 71, 161, 0.6);
+      }
+
+      .answer-input:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+
+      .check-button {
+        background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
+        color: white;
+        border: none;
+        padding: 18px 40px;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin: 30px auto;
+        display: block;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(79, 195, 247, 0.3);
+      }
+
+      .check-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(79, 195, 247, 0.4);
+      }
+
+      .check-button:disabled {
+        background: #90caf9;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .result {
+        text-align: center;
+        font-size: 1.4rem;
+        font-weight: bold;
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 25px;
+        display: none;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .result.show {
+        display: block;
+        animation: slideUp 0.5s ease;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .grade-2 {
+        background: linear-gradient(135deg, #ffcdd2 0%, #ef9a9a 100%);
+        color: #c62828;
+        border: 2px solid #e57373;
+      }
+      .grade-3 {
+        background: linear-gradient(135deg, #ffe0b2 0%, #ffcc80 100%);
+        color: #ef6c00;
+        border: 2px solid #ffb74d;
+      }
+      .grade-4 {
+        background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+        color: #f57c00;
+        border: 2px solid #ffcc80;
+      }
+      .grade-5 {
+        background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+        color: #2e7d32;
+        border: 2px solid #81c784;
+      }
+
+      .progress-section {
+        background: rgba(255, 255, 255, 0.9);
+        border: 2px solid rgba(13, 71, 161, 0.3);
+        border-radius: 20px;
+        padding: 35px;
+        margin-top: 40px;
+        box-shadow: 0 8px 25px rgba(13, 71, 161, 0.2);
+      }
+
+      .progress-title {
+        font-size: 2rem;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 30px;
+        color: #01579b;
+        border-bottom: 3px solid rgba(13, 71, 161, 0.3);
+        padding-bottom: 15px;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: linear-gradient(135deg, #b3e5fc 0%, #81deea 100%);
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        border: 2px solid rgba(13, 71, 161, 0.2);
+        transition: transform 0.3s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #01579b;
+      }
+
+      .stat-label {
+        font-size: 1rem;
+        color: #0d47a1;
+        margin-top: 8px;
+        font-weight: 500;
+      }
+
+      .solution-details {
+        background: linear-gradient(135deg, #f0f8ff 0%, #e3f2fd 100%);
+        border: 2px solid rgba(33, 150, 243, 0.3);
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 30px;
+        display: none;
+      }
+
+      .solution-details.show {
+        display: block;
+        animation: expandDown 0.4s ease;
+      }
+
+      @keyframes expandDown {
+        from {
+          opacity: 0;
+          max-height: 0;
+        }
+        to {
+          opacity: 1;
+          max-height: 500px;
+        }
+      }
+
+      .solution-item {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        border-left: 4px solid transparent;
+      }
+
+      .solution-item.correct {
+        border-left-color: #4caf50;
+      }
+
+      .solution-item.incorrect {
+        border-left-color: #f44336;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.2rem;
+        }
+
+        .container {
+          padding: 0 10px;
+        }
+
+        .variant-selector {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .variant-button {
+          min-width: 250px;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .answer-section {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🌊 Второй закон Ньютона - Контрольная работа</h1>
+
+      <div class="header-info">
+        <div class="header-title">
+          Контрольная работа по теме "Второй закон Ньютона"
+        </div>
+        <div>
+          Ученик: <span id="studentName">Анна Смирнова</span> | Класс: 10Б |
+          Дата: <span id="currentDate"></span>
+        </div>
+      </div>
+
+      <div class="variant-selector">
+        <button class="variant-button active" onclick="selectVariant(1)">
+          📋 Вариант 1
+        </button>
+        <button class="variant-button" onclick="selectVariant(2)">
+          📋 Вариант 2
+        </button>
+      </div>
+
+      <!-- Вариант 1 -->
+      <div class="variant-content active" id="variant1">
+        <div class="test-section">
+          <div class="test-title">
+            Вариант 1 - Задачи на движение с сопротивлением
+          </div>
+
+          <div class="question">
+            <div class="question-number">
+              <span class="question-icon">🪂</span>
+              <span>Задача №1 - Парашютист</span>
+            </div>
+            <div class="question-text">
+              Парашютист массой 4 кг начал падение; ускорение вниз составляет 6
+              м/с². Чему равна сила сопротивления воздуха?
+            </div>
+            <div class="answer-section">
+              <input
+                type="number"
+                step="0.1"
+                class="answer-input"
+                id="v1_q1"
+                placeholder="F = ? Н"
+              />
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="question-number">
+              <span class="question-icon">⚽</span>
+              <span>Задача №2 - Мяч вверх</span>
+            </div>
+            <div class="question-text">
+              Мяч массой 0,20 кг бросили вертикально вверх со скоростью 30 м/с.
+              До полной остановки он поднимался 2 с. Найдите среднее значение
+              силы сопротивления воздуха в фазе подъёма.
+            </div>
+            <div class="answer-section">
+              <input
+                type="number"
+                step="0.1"
+                class="answer-input"
+                id="v1_q2"
+                placeholder="F = ? Н"
+              />
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="question-number">
+              <span class="question-icon">📦</span>
+              <span>Задача №3 - Лебёдка и ящик</span>
+            </div>
+            <div class="question-text">
+              Лебёдка поднимает ящик массой 2 кг на лёгкой нерастяжимой нити,
+              которая выдерживает натяжение не более 28 Н. Ящик стартует из
+              покоя и движется равноускоренно вверх. На какую максимальную
+              высоту можно поднять ящик за 1 с, чтобы нить не порвалась?
+            </div>
+            <div class="answer-section">
+              <input
+                type="number"
+                step="0.1"
+                class="answer-input"
+                id="v1_q3"
+                placeholder="h = ? м"
+              />
+            </div>
+          </div>
+
+          <button class="check-button" onclick="checkVariant(1, [16, 1, 4])">
+            🔍 Проверить вариант 1
+          </button>
+          <div class="result" id="result1"></div>
+        </div>
+      </div>
+
+      <!-- Вариант 2 -->
+      <div class="variant-content" id="variant2">
+        <div class="test-section">
+          <div class="test-title">
+            Вариант 2 - Задачи на движение с сопротивлением
+          </div>
+
+          <div class="question">
+            <div class="question-number">
+              <span class="question-icon">🚁</span>
+              <span>Задача №1 - Спускающийся дрон</span>
+            </div>
+            <div class="question-text">
+              Грузовой дрон массой 3 кг опускается с ускорением 7 м/с² вниз.
+              Определите силу сопротивления воздуха.
+            </div>
+            <div class="answer-section">
+              <input
+                type="number"
+                step="0.1"
+                class="answer-input"
+                id="v2_q1"
+                placeholder="F = ? Н"
+              />
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="question-number">
+              <span class="question-icon">🏒</span>
+              <span>Задача №2 - Шайба вверх</span>
+            </div>
+            <div class="question-text">
+              Шайбу массой 1,0 кг бросили вертикально вверх со скоростью 24 м/с.
+              Через 2 с она достигла высшей точки. Найдите среднее значение силы
+              сопротивления воздуха во время подъёма.
+            </div>
+            <div class="answer-section">
+              <input
+                type="number"
+                step="0.1"
+                class="answer-input"
+                id="v2_q2"
+                placeholder="F = ? Н"
+              />
+            </div>
+          </div>
+
+          <div class="question">
+            <div class="question-number">
+              <span class="question-icon">📦</span>
+              <span>Задача №3 - Лебёдка и контейнер</span>
+            </div>
+            <div class="question-text">
+              Контейнер массой 1,5 кг поднимают на нити, выдерживающей натяжение
+              не более 27 Н. Движение равноускоренное вверх из состояния покоя.
+              Какую максимальную высоту можно получить за 1 с, чтобы нить не
+              оборвалась?
+            </div>
+            <div class="answer-section">
+              <input
+                type="number"
+                step="0.1"
+                class="answer-input"
+                id="v2_q3"
+                placeholder="h = ? м"
+              />
+            </div>
+          </div>
+
+          <button class="check-button" onclick="checkVariant(2, [9, 2, 6])">
+            🔍 Проверить вариант 2
+          </button>
+          <div class="result" id="result2"></div>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-title">📊 Результаты контрольной работы</div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="correctCount">0</div>
+            <div class="stat-label">Правильных ответов</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="finalGrade">-</div>
+            <div class="stat-label">Итоговая оценка</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="accuracy">0%</div>
+            <div class="stat-label">Точность решения</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="currentVariant">1</div>
+            <div class="stat-label">Текущий вариант</div>
+          </div>
+        </div>
+
+        <div class="solution-details" id="solutionDetails">
+          <h3 style="color: #01579b; margin-bottom: 20px">
+            Детальный анализ решений:
+          </h3>
+          <div id="detailedResults"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentVariant = 1;
+      let isChecked = { 1: false, 2: false };
+
+      // Инициализация даты
+      document.getElementById("currentDate").textContent =
+        new Date().toLocaleDateString("ru-RU");
+
+      function selectVariant(variantNumber) {
+        // Обновить кнопки
+        document
+          .querySelectorAll(".variant-button")
+          .forEach((btn) => btn.classList.remove("active"));
+        document
+          .querySelector(`[onclick="selectVariant(${variantNumber})"]`)
+          .classList.add("active");
+
+        // Показать соответствующий контент
+        document
+          .querySelectorAll(".variant-content")
+          .forEach((content) => content.classList.remove("active"));
+        document
+          .getElementById(`variant${variantNumber}`)
+          .classList.add("active");
+
+        currentVariant = variantNumber;
+        document.getElementById("currentVariant").textContent = variantNumber;
+
+        // Обновить статистику если вариант уже проверен
+        if (isChecked[variantNumber]) {
+          updateStats(variantNumber);
+        } else {
+          resetStats();
+        }
+      }
+
+      function checkVariant(variantNumber, correctAnswers) {
+        if (isChecked[variantNumber]) return;
+
+        let correctCount = 0;
+        const userAnswers = [];
+        const results = [];
+
+        // Проверка каждого ответа
+        for (let i = 1; i <= 3; i++) {
+          const input = document.getElementById(`v${variantNumber}_q${i}`);
+          const userAnswer = parseFloat(input.value);
+          userAnswers.push(userAnswer);
+
+          const tolerance = correctAnswers[i - 1] * 0.05; // 5% погрешность
+          const isCorrect =
+            Math.abs(userAnswer - correctAnswers[i - 1]) <=
+            Math.max(tolerance, 0.1);
+
+          if (isCorrect) {
+            correctCount++;
+            input.style.borderColor = "#4caf50";
+            input.style.backgroundColor = "rgba(76, 175, 80, 0.1)";
+            results.push({
+              question: i,
+              status: "correct",
+              userAnswer: userAnswer,
+              correctAnswer: correctAnswers[i - 1],
+            });
+          } else {
+            input.style.borderColor = "#f44336";
+            input.style.backgroundColor = "rgba(244, 67, 54, 0.1)";
+            results.push({
+              question: i,
+              status: "incorrect",
+              userAnswer: userAnswer,
+              correctAnswer: correctAnswers[i - 1],
+            });
+          }
+
+          input.disabled = true;
+        }
+
+        // Определение оценки
+        let grade;
+        if (correctCount === 0) {
+          grade = 2;
+        } else if (correctCount === 1) {
+          grade = 3;
+        } else if (correctCount === 2) {
+          grade = 4;
+        } else {
+          grade = 5;
+        }
+
+        // Сохранить результаты
+        window[`variant${variantNumber}Results`] = {
+          correctCount,
+          grade,
+          results,
+          userAnswers,
+          correctAnswers,
+        };
+
+        // Показать результат
+        showResult(variantNumber, correctCount, grade);
+
+        // Показать детальные результаты
+        showDetailedResults(variantNumber, results);
+
+        // Заблокировать кнопку
+        const checkButton = document.querySelector(
+          `[onclick="checkVariant(${variantNumber}, [${correctAnswers.join(
+            ", "
+          )}])"]`
+        );
+        checkButton.disabled = true;
+        checkButton.textContent = "✅ Вариант проверен";
+
+        isChecked[variantNumber] = true;
+        updateStats(variantNumber);
+      }
+
+      function showResult(variantNumber, correctCount, grade) {
+        const resultDiv = document.getElementById(`result${variantNumber}`);
+        let message, className;
+
+        switch (grade) {
+          case 2:
+            message = "Неудовлетворительно - требуется пересдача";
+            className = "grade-2";
+            break;
+          case 3:
+            message = "Удовлетворительно - базовые знания есть";
+            className = "grade-3";
+            break;
+          case 4:
+            message = "Хорошо - хорошее понимание материала";
+            className = "grade-4";
+            break;
+          case 5:
+            message = "Отлично - превосходное знание физики!";
+            className = "grade-5";
+            break;
+        }
+
+        resultDiv.innerHTML = `
+                <div style="font-size: 1.6rem; margin-bottom: 15px;">
+                    Правильных ответов: ${correctCount} из 3
+                </div>
+                <div style="font-size: 1.4rem; margin-bottom: 15px;">
+                    Оценка: ${grade} - ${message}
+                </div>
+                <div style="font-size: 1.1rem;">
+                    ${
+                      grade === 5
+                        ? "🎉 Превосходная работа! Отличное владение вторым законом Ньютона!"
+                        : grade >= 4
+                        ? "👍 Хорошая работа! Продолжайте изучать физику!"
+                        : grade === 3
+                        ? "📚 Неплохо, но стоит повторить теорию и больше практиковаться!"
+                        : "💪 Необходимо серьезно изучить материал и решить больше задач!"
+                    }
+                </div>
+            `;
+
+        resultDiv.className = `result show ${className}`;
+      }
+
+      function showDetailedResults(variantNumber, results) {
+        const taskNames = {
+          1: {
+            1: "Парашютист - сила сопротивления воздуха",
+            2: "Мяч вверх - сопротивление при подъеме",
+            3: "Лебедка и ящик - максимальная высота подъема",
+          },
+          2: {
+            1: "Спускающийся дрон - сила сопротивления",
+            2: "Шайба вверх - сопротивление при подъеме",
+            3: "Лебедка и контейнер - максимальная высота",
+          },
+        };
+
+        const detailedDiv = document.getElementById("detailedResults");
+        let html = "";
+
+        results.forEach((result, index) => {
+          const statusIcon = result.status === "correct" ? "✅" : "❌";
+          const statusClass =
+            result.status === "correct" ? "correct" : "incorrect";
+
+          html += `
+                    <div class="solution-item ${statusClass}">
+                        <div style="font-weight: bold; color: #01579b; margin-bottom: 8px;">
+                            ${statusIcon} Задача ${result.question}: ${
+            taskNames[variantNumber][result.question]
+          }
+                        </div>
+                        <div style="color: #0d47a1;">
+                            Ваш ответ: <strong>${
+                              result.userAnswer || "не указан"
+                            }</strong> | 
+                            Правильный ответ: <strong>${
+                              result.correctAnswer
+                            }</strong>
+                        </div>
+                    </div>
+                `;
+        });
+
+        detailedDiv.innerHTML = html;
+        document.getElementById("solutionDetails").classList.add("show");
+      }
+
+      function updateStats(variantNumber) {
+        const results = window[`variant${variantNumber}Results`];
+        if (results) {
+          document.getElementById("correctCount").textContent =
+            results.correctCount;
+          document.getElementById("finalGrade").textContent = results.grade;
+          document.getElementById("accuracy").textContent =
+            Math.round((results.correctCount / 3) * 100) + "%";
+        }
+      }
+
+      function resetStats() {
+        document.getElementById("correctCount").textContent = "0";
+        document.getElementById("finalGrade").textContent = "-";
+        document.getElementById("accuracy").textContent = "0%";
+        document.getElementById("solutionDetails").classList.remove("show");
+      }
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'993129cab2506e90',t:'MTc2MTIyMTc2MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
