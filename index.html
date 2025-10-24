@@ -395,25 +395,47 @@
           align-items: stretch;
         }
       }
+      /* большой, заметный бейдж в правом верхнем углу */
+      #hits-badge {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 9999;
+      }
+      #hits-badge img {
+        height: 48px; /* сделала крупнее */
+        display: block;
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+      }
+      @media (max-width: 480px) {
+        #hits-badge img {
+          height: 40px;
+        } /* на телефоне чуть меньше */
+      }
     </style>
   </head>
 
   <body>
     <div class="container">
-      <a href="https://hits.seeyoufarm.com">
-        <img
-          src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fmartyhka.github.io%2Fnewton1&count_bg=%23FF0000&title_bg=%23000000&icon=&icon_color=%23E7E7E7&title=Просмотры&edge_flat=false"
-        />
-      </a>
-      <h1>🌊 Второй закон Ньютона - Контрольная работа</h1>
+      <!-- СЧЁТЧИК ПРОСМОТРОВ -->
+      <div id="hits-badge">
+        <a href="https://hits.seeyoufarm.com" target="_blank" rel="noopener">
+          <img
+            alt="Просмотры"
+            src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fmartyhka.github.io%2Fnewton3&count_bg=%23FF3B30&title_bg=%23000000&icon=&icon_color=%23E7E7E7&title=Просмотры&edge_flat=false"
+          />
+        </a>
+      </div>
+
+      <h1>Второй закон Ньютона - Контрольная работа</h1>
 
       <div class="header-info">
         <div class="header-title">
           Контрольная работа по теме "Второй закон Ньютона"
         </div>
         <div>
-          Ученик: <span id="studentName">Анна Смирнова</span> | Класс: 10Б |
-          Дата: <span id="currentDate"></span>
+          Ученик: <span id="studentName"></span> | Класс: 10 | Дата:
+          <span id="currentDate"></span>
         </div>
       </div>
 
